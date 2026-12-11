@@ -21,6 +21,10 @@
     "./postcss": "./postcss.config.mjs",
     "./tsconfig.json": "./tsconfig.base.json",
     "./utils": "./src/utils.ts",
+    "./sentry-scrub": {
+      "types": "./sentry-scrub.d.mts",
+      "default": "./sentry-scrub.mjs"
+    },
     "./house.json": "./house.json",
     "./package.json": "./package.json"
   },
@@ -30,6 +34,8 @@
     "template",
     "next.mjs",
     "next.d.mts",
+    "sentry-scrub.mjs",
+    "sentry-scrub.d.mts",
     "eslint.config.mjs",
     "postcss.config.mjs",
     "tsconfig.base.json",

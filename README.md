@@ -11,6 +11,7 @@ in the `house-code` plugin; this kit carries the code that applies them.
 | `next.mjs` | `withHouse()`: the Next.js settings learned on Hostinger |
 | `eslint.config.mjs`, `postcss.config.mjs`, `tsconfig.base.json` | the shared settings, each extended by a one-line file in the project |
 | `src/utils.ts` | the shared helpers (`cn`) |
+| `sentry-scrub.mjs` | the Sentry scrubber every house Sentry setup runs (`beforeSend`, `beforeBreadcrumb`); plain JavaScript so Deno edge functions load it too |
 | `bin/house-kit.mjs` | `init` starts a project, `check` tests the contract |
 | `template/` | what `init` writes |
 
