@@ -6,7 +6,7 @@
     "next": "16.2.12",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "next-intl": "4.13.4",
+    "next-intl": "4.17.3",
     "zod": "^4.6.6"
   },
   "devDependencies": {
@@ -17,6 +17,6 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4"
   },
-  "$why_exact": "next: the newest version Hostinger's build box (glibc 2.28) can build. react, react-dom: the pair next 16.2.12 is tested with. next-intl: the version the house apps run; a fresh range install pulled 4.14, which deprecates setRequestLocale (seen 2026-11-09). Raise them only together, after the platform checks.",
+  "$why_exact": "next: the newest version Hostinger's build box (glibc 2.28) can build. react, react-dom: the pair next 16.2.12 is tested with. next-intl: the version the house apps run; 4.17.3 closes a bypass of path checks in the proxy (GHSA-xccw-x2vr-f6qm). It deprecates setRequestLocale, which still works (since 4.13.5). Raise them only together, after the platform checks.",
   "exact": ["next", "react", "react-dom", "next-intl"]
 }
