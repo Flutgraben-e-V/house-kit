@@ -154,21 +154,23 @@ function check() {
 
   // 4. The pre-push hook: the only gate before a push (there is no CI). Git skips it without
   //    a word when it is missing, not executable, or not where git looks for hooks, and a
-  //    clone elsewhere gets it non-executable when git recorded it without the bit.
-  const hook = join(root, '.githooks/pre-push');
+  //    clone elsewhere gets it non-executable when git recorded it without the bit. The hook
+  //    belongs to the repository, so an app inside a workspace is judged by its repo's root.
   const hookProblems = [];
   const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   const gitOr = (fallback, ...a) => { try { return git(...a); } catch { return fallback; } };
+  const top = gitOr('', 'rev-parse', '--show-toplevel');
+  const hookHome = top || root;
+  const hook = join(hookHome, '.githooks/pre-push');
   if (!existsSync(hook)) hookProblems.push('.githooks/pre-push is missing, so nothing runs pnpm gates before a push');
   else if (!(statSync(hook).mode & 0o111)) hookProblems.push('.githooks/pre-push is not executable, so git skips it and pnpm gates never runs on push. Fix: chmod +x .githooks/pre-push && git update-index --chmod=+x .githooks/pre-push');
-  const top = gitOr('', 'rev-parse', '--show-toplevel');
   if (!top) console.log('ℹ not a git repository yet, so the hook wiring is not checked.');
   else if (existsSync(hook)) {
     const hooksPath = gitOr('', 'config', '--get', 'core.hooksPath');
-    const wanted = realpathSync(join(root, '.githooks'));
+    const wanted = realpathSync(join(hookHome, '.githooks'));
     const actual = hooksPath && existsSync(resolve(top, hooksPath)) ? realpathSync(resolve(top, hooksPath)) : '';
     if (actual !== wanted) hookProblems.push(`git looks for hooks in ${hooksPath || '.git/hooks'}, not .githooks, so the pre-push hook never runs. Fix: git config core.hooksPath .githooks (pnpm install does it once git exists)`);
-    const recorded = gitOr('', 'ls-files', '-s', '--', '.githooks/pre-push').split(' ')[0];
+    const recorded = gitOr('', '-C', hookHome, 'ls-files', '-s', '--', '.githooks/pre-push').split(' ')[0];
     if (recorded && recorded !== '100755') hookProblems.push(`git records .githooks/pre-push as ${recorded}, so every other clone gets it non-executable. Fix: git update-index --chmod=+x .githooks/pre-push, then commit`);
   }
   report('hook', hookProblems, failed);
