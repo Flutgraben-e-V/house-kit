@@ -3,7 +3,7 @@
 The house kit: what every house web project installs, so that a fix made once
 reaches every project at its next update. It carries the practice, never the look:
 each project keeps its own design system, names and colours. The rules for *how* to write code live
-in the `house-code` plugin; this kit carries the code that applies them.
+in the `house-code` skill in Flutgraben's connector; this kit carries the code that applies them.
 
 | | |
 |---|---|

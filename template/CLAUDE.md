@@ -1,7 +1,8 @@
 # __NAME__
 
 A house project: built on `@flutgraben/house-kit` and written by the rules of the
-`house-code` plugin. Load the `house-code` skill before changing code here.
+`house-code` skill in Flutgraben's connector (FLTGRBN). Read it there with `skill_read` before
+changing code here.
 
 - **The kit owns** the stack versions, the Next.js, TypeScript, lint and PostCSS
   settings and the checks. Each of those files here is one line that points at the
