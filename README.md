@@ -12,6 +12,7 @@ in the `house-code` skill in Flutgraben's connector; this kit carries the code t
 | `eslint.config.mjs`, `postcss.config.mjs`, `tsconfig.base.json` | the shared settings, each extended by a one-line file in the project |
 | `src/utils.ts` | the shared helpers (`cn`) |
 | `sentry-scrub.mjs` | the Sentry scrubber every house Sentry setup runs (`beforeSend`, `beforeBreadcrumb`); plain JavaScript so Deno edge functions load it too |
+| `approval-card.mjs` | the card a Claude app shows for a step that waits for a person's click, for every house connector; built in the house app, taken in with `scripts/take-approval-card.mjs` |
 | `bin/house-kit.mjs` | `init` starts a project, `check` tests the contract |
 | `template/` | what `init` writes |
 

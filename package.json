@@ -25,6 +25,10 @@
       "types": "./sentry-scrub.d.mts",
       "default": "./sentry-scrub.mjs"
     },
+    "./approval-card": {
+      "types": "./approval-card.d.mts",
+      "default": "./approval-card.mjs"
+    },
     "./house.json": "./house.json",
     "./package.json": "./package.json"
   },
@@ -36,6 +40,8 @@
     "next.d.mts",
     "sentry-scrub.mjs",
     "sentry-scrub.d.mts",
+    "approval-card.mjs",
+    "approval-card.d.mts",
     "eslint.config.mjs",
     "postcss.config.mjs",
     "tsconfig.base.json",
