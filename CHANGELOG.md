@@ -1,5 +1,11 @@
 # @flutgraben/house-kit
 
+## 0.4.1
+
+### Patch Changes
+
+- The approval card tells Claude by itself after a click: it posts its sentence into the chat once, beside the quiet note. "Tell Claude" stays as the fallback where the message was refused or the Claude app takes none. 0.4.0 held a quiet version that Flutgraben tried for one day and took back.
+
 ## 0.4.0
 
 ### Minor Changes
